@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+reports/*.pdf
+data/sample_articles.json
+.pytest_cache/
