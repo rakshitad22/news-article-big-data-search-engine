@@ -9,9 +9,16 @@ from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 # Load environment variables
 load_dotenv()
 
-MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
-DB_NAME = os.getenv("DB_NAME", "news_big_data")
-COLLECTION_NAME = os.getenv("COLLECTION_NAME", "articles")
+# Check Streamlit secrets first for cloud deployment, fallback to os.getenv
+try:
+    import streamlit as st
+    MONGODB_URI = st.secrets.get("MONGODB_URI", os.getenv("MONGODB_URI", "mongodb://localhost:27017/"))
+    DB_NAME = st.secrets.get("DB_NAME", os.getenv("DB_NAME", "news_big_data"))
+    COLLECTION_NAME = st.secrets.get("COLLECTION_NAME", os.getenv("COLLECTION_NAME", "articles"))
+except Exception:
+    MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
+    DB_NAME = os.getenv("DB_NAME", "news_big_data")
+    COLLECTION_NAME = os.getenv("COLLECTION_NAME", "articles")
 
 _client = None
 _is_mock = False
